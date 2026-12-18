@@ -9,29 +9,42 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{const c=localStorage.getItem('sorties-aix-marseille-couleur');if(c)document.documentElement.dataset.pal=c}catch(e){}</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110f);--ink:light-dark(#1f1a17,#f2ebe5);--muted:light-dark(#6b625c,#b5a99f);
 --line:light-dark(#efe5dc,#2f2723);--link:light-dark(#0b5d8c,#8dcbf3);--terra:light-dark(#8a3412,#6e290d);--head:light-dark(#8a3412,#f2a77f);
 --sun:#f6c344;--soft:light-dark(#fbf4ee,#211915)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-pal=mer]{--terra:light-dark(#0b4f75,#0a3a57);--head:light-dark(#0b4f75,#8fcdf2)}
+:root[data-pal=lavande]{--terra:light-dark(#5b3f8c,#3f2c63);--head:light-dark(#5b3f8c,#c7b3ee)}
+:root[data-pal=olivier]{--terra:light-dark(#4f5d23,#3a4519);--head:light-dark(#4f5d23,#c5d48a)}
+:root[data-pal=bougainvillier]{--terra:light-dark(#a3195b,#7a1244);--head:light-dark(#a3195b,#f59ac4)}
+:root[data-pal=calanque]{--terra:light-dark(#1f2a44,#141b2d);--head:light-dark(#1f2a44,#a9b8e0)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 .in{max-width:1100px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 header{background:var(--terra);color:#fff;padding-block:clamp(22px,4vw,44px) 22px}
 h1{font:800 clamp(32px,6vw,52px)/1.05 Archivo,Inter,sans-serif;margin:0 0 8px;letter-spacing:-.5px}
-header p{margin:0 0 18px;color:#f6e3d6;max-width:62ch}
-label.l{display:block;font-size:14px;color:#f6e3d6;margin:14px 0 6px}
+header p{margin:0 0 18px;color:rgba(255,255,255,.85);max-width:62ch}
+label.l{display:block;font-size:14px;color:rgba(255,255,255,.85);margin:14px 0 6px}
+.top{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:flex-start;justify-content:space-between}
+.pal{display:flex;align-items:center;gap:2px;font-size:14px;color:rgba(255,255,255,.85)}
+.pal>span{margin-right:4px}
+#pal{display:flex;flex-wrap:wrap}
+#pal button{width:44px;height:44px;border:0;padding:0;background:none;display:grid;place-items:center;cursor:pointer}
+#pal i{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.9);box-shadow:0 1px 3px rgba(0,0,0,.35)}
+#pal button[aria-pressed=true] i{outline:3px solid var(--sun);outline-offset:2px}
 #q{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:10px;border:0;background:#fff;color:#1f1a17}
 #q:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .chip{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);
 background:transparent;color:#fff;cursor:pointer}
 .chip small{opacity:.8;margin-left:4px}
-.chip[aria-pressed=true]{background:#fff;color:#8a3412;border-color:#fff;font-weight:600}
+.chip[aria-pressed=true]{background:#fff;color:var(--terra);border-color:#fff;font-weight:600}
 .chip:disabled{opacity:.45;cursor:default}
 .dates input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radius:10px;border:0;background:#fff;color:#1f1a17}
-.dates span{color:#f6e3d6}
+.dates span{color:rgba(255,255,255,.85)}
 .free{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
 .free input{width:20px;height:20px;accent-color:var(--sun)}
 .reset{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:0;background:var(--sun);color:#3a2400;font-weight:600;cursor:pointer}
@@ -66,7 +79,10 @@ footer{background:var(--soft);color:var(--muted);font-size:14px;padding-block:24
 <body>
 <header>
  <div class="in">
-  <h1>Sorties Aix &amp; Marseille</h1>
+  <div class="top">
+   <h1>Sorties Aix &amp; Marseille</h1>
+   <div class="pal"><span>Couleur</span><div id="pal" role="group" aria-label="Couleur de la page"></div></div>
+  </div>
   <p id="intro">Concerts, théâtre, expositions, festivals, cinéma, fêtes : tout ce qui est annoncé à Aix-en-Provence, à Marseille et aux alentours.</p>
   <label class="l" for="q">Rechercher un mot (titre, lieu, artiste…)</label>
   <input id="q" type="search" placeholder="jazz, Opéra, Cassis, marché de Noël…" autocomplete="off">
@@ -130,6 +146,18 @@ const PRESETS = [
   ['mois', '1 mois', () => [TODAY, add(TODAY, 30)]],
   ['tout', 'Tout', () => [TODAY, '']],
 ];
+const PALS = [['terre', 'Terre cuite', '#8a3412'], ['mer', 'Bleu Méditerranée', '#0b4f75'], ['lavande', 'Lavande', '#5b3f8c'],
+  ['olivier', 'Olivier', '#4f5d23'], ['bougainvillier', 'Bougainvillier', '#a3195b'], ['calanque', 'Nuit des calanques', '#1f2a44']];
+const PKEY = 'sorties-aix-marseille-couleur';
+function couleur(k, garder) {
+  if (!PALS.some(p => p[0] === k)) k = 'terre';
+  document.documentElement.dataset.pal = k;
+  $('pal').innerHTML = PALS.map(([id, l, c]) => '<button type="button" data-k="' + id + '" aria-pressed="' + (id === k) + '" aria-label="' + l
+    + '" title="' + l + '"><i style="background:' + c + '"></i></button>').join('');
+  if (garder) try { localStorage.setItem(PKEY, k); } catch (e) {}
+}
+$('pal').addEventListener('click', ev => { const b = ev.target.closest('[data-k]'); if (b) couleur(b.dataset.k, true); });
+couleur(document.documentElement.dataset.pal, false);
 const KEY = 'sorties-aix-marseille-filtres-v1';
 let EV = [], CATS = [], LAB = {};
 let st = { preset: '14j', du: '', au: '', cats: [], ville: 'all', gratuit: false, mode: 'cat', q: '' };
