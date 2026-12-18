@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorties Aix &amp; Marseille</title>
+<meta name="description" content="Programme filtrable des sorties culturelles à Aix-en-Provence, Marseille et alentours : concerts, théâtre, expositions, festivals, cinéma, fêtes et marchés.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110f);--ink:light-dark(#1f1a17,#f2ebe5);--muted:light-dark(#6b625c,#b5a99f);
+--line:light-dark(#efe5dc,#2f2723);--link:light-dark(#0b5d8c,#8dcbf3);--terra:light-dark(#8a3412,#6e290d);--head:light-dark(#8a3412,#f2a77f);
+--sun:#f6c344;--soft:light-dark(#fbf4ee,#211915)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.in{max-width:1100px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+header{background:var(--terra);color:#fff;padding-block:clamp(22px,4vw,44px) 22px}
+h1{font:800 clamp(32px,6vw,52px)/1.05 Archivo,Inter,sans-serif;margin:0 0 8px;letter-spacing:-.5px}
+header p{margin:0 0 18px;color:#f6e3d6;max-width:62ch}
+label.l{display:block;font-size:14px;color:#f6e3d6;margin:14px 0 6px}
+#q{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:10px;border:0;background:#fff;color:#1f1a17}
+#q:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);
+background:transparent;color:#fff;cursor:pointer}
+.chip small{opacity:.8;margin-left:4px}
+.chip[aria-pressed=true]{background:#fff;color:#8a3412;border-color:#fff;font-weight:600}
+.chip:disabled{opacity:.45;cursor:default}
+.dates input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radius:10px;border:0;background:#fff;color:#1f1a17}
+.dates span{color:#f6e3d6}
+.free{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.free input{width:20px;height:20px;accent-color:var(--sun)}
+.reset{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:0;background:var(--sun);color:#3a2400;font-weight:600;cursor:pointer}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:10px}
+#n{font-weight:600}
+.seg{display:flex;border:1.5px solid var(--terra);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--terra);color:#fff;font-weight:600}
+.up{font:inherit;font-size:15px;background:none;border:0;color:var(--link);cursor:pointer;min-height:40px;padding:0 4px}
+main{padding-block:8px 40px}
+h2{font:700 clamp(21px,3vw,26px)/1.15 Archivo,Inter,sans-serif;color:var(--head);margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h2 small{font:500 15px Inter,sans-serif;color:var(--muted);margin-left:6px}
+h3{font-size:14px;font-weight:600;color:var(--muted);margin:16px 0 2px}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:2px 14px;padding:8px 0;border-bottom:1px solid var(--line)}
+li .w{font-weight:600;font-size:15px;color:var(--ink)}
+li .t{display:flex;flex-direction:column}
+li a{color:var(--link);font-weight:500;text-decoration:none}
+li a:hover{text-decoration:underline}
+li .m{font-size:14px;color:var(--muted)}
+.g{display:inline-block;font-size:13px;font-weight:600;padding:0 7px;border-radius:6px;background:var(--sun);color:#3a2400;margin-left:2px}
+.k{font-size:13px;color:var(--muted)}
+.empty,.load{padding:40px 0;color:var(--muted);font-size:17px}
+footer{background:var(--soft);color:var(--muted);font-size:14px;padding-block:24px}
+@media(max-width:640px){li{grid-template-columns:minmax(0,1fr)}li .w{font-size:14px;color:var(--head)}
+#presets,#cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+.chip{flex:none}.dates{flex-wrap:nowrap}.dates input{flex:1 1 0;width:0}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header>
+ <div class="in">
+  <h1>Sorties Aix &amp; Marseille</h1>
+  <p id="intro">Concerts, théâtre, expositions, festivals, cinéma, fêtes : tout ce qui est annoncé à Aix-en-Provence, à Marseille et aux alentours.</p>
+  <label class="l" for="q">Rechercher un mot (titre, lieu, artiste…)</label>
+  <input id="q" type="search" placeholder="jazz, Opéra, Cassis, marché de Noël…" autocomplete="off">
+  <label class="l" id="lq">Quand ?</label>
+  <div class="row" id="presets" role="group" aria-labelledby="lq"></div>
+  <div class="row dates" style="margin-top:8px">
+   <span>du</span><input id="du" type="date" aria-label="du"><span>au</span><input id="au" type="date" aria-label="au">
+  </div>
+  <label class="l" id="lc">Type d'événement <span style="opacity:.8">(aucun choisi = tous)</span></label>
+  <div class="row" id="cats" role="group" aria-labelledby="lc"></div>
+  <label class="l" for="ville">Où ?</label>
+  <div class="row">
+   <select id="ville"><option value="all">Toutes les communes</option></select>
+   <label class="free"><input id="gratuit" type="checkbox"> Gratuit uniquement</label>
+   <button class="reset" id="reset" type="button">Tout effacer</button>
+  </div>
+ </div>
+</header>
+<div class="bar">
+ <div class="in">
+  <span id="n">Chargement…</span>
+  <div class="row">
+   <div class="seg" role="group" aria-label="Classement">
+    <button type="button" id="m-cat" aria-pressed="true">Par type</button>
+    <button type="button" id="m-jour" aria-pressed="false">Par jour</button>
+   </div>
+   <button class="up" type="button" id="up">Filtres ↑</button>
+  </div>
+ </div>
+</div>
+<main class="in" id="res"><p class="load" id="load">Chargement du programme…</p></main>
+<footer>
+ <div class="in" id="foot">Sources : Office de tourisme d'Aix-en-Provence, MyProvence (Bouches-du-Rhône Tourisme), Sortir à Marseille (Ville de Marseille), OpenAgenda (Métropole, bibliothèques et musées de Marseille…). Horaires et tarifs indicatifs : vérifiez sur la fiche de l'événement avant de vous déplacer.</div>
+</footer>
+<script>
+{
+const $ = id => document.getElementById(id);
+const J = ['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
+const JL = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const M = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const ML = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const P = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const F = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const add = (s, n) => { const d = P(s); d.setDate(d.getDate() + n); return F(d); };
+const diff = (a, b) => Math.round((P(b) - P(a)) / 864e5);
+const TODAY = F(new Date());
+const YEAR = new Date().getFullYear();
+const er = n => n === 1 ? '1er' : String(n);
+const court = s => { const d = P(s); return er(d.getDate()) + ' ' + M[d.getMonth()] + (d.getFullYear() !== YEAR ? ' ' + d.getFullYear() : ''); };
+const jour = s => J[P(s).getDay()] + ' ' + court(s);
+const jourL = s => { const d = P(s); return JL[d.getDay()] + ' ' + er(d.getDate()) + ' ' + ML[d.getMonth()] + (d.getFullYear() !== YEAR ? ' ' + d.getFullYear() : ''); };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const mins = t => { if (!t) return 9999; const [h, m] = t.split('h'); return (+h || 0) * 60 + (+m || 0); };
+
+const PRESETS = [
+  ['auj', "Aujourd'hui", () => [TODAY, TODAY]],
+  ['we', 'Ce week-end', () => { const g = P(TODAY).getDay(); if (g === 6) return [TODAY, add(TODAY, 1)]; if (g === 0) return [TODAY, TODAY]; const s = add(TODAY, 6 - g); return [s, add(s, 1)]; }],
+  ['7j', '7 jours', () => [TODAY, add(TODAY, 6)]],
+  ['14j', '14 jours', () => [TODAY, add(TODAY, 13)]],
+  ['mois', '1 mois', () => [TODAY, add(TODAY, 30)]],
+  ['tout', 'Tout', () => [TODAY, '']],
+];
+const KEY = 'sorties-aix-marseille-filtres-v1';
+let EV = [], CATS = [], LAB = {};
+let st = { preset: '14j', du: '', au: '', cats: [], ville: 'all', gratuit: false, mode: 'cat', q: '' };
+
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); Object.assign(st, s); } catch (e) {}
+  if (!PRESETS.some(p => p[0] === st.preset)) st.preset = '14j';
+  const p = PRESETS.find(x => x[0] === st.preset)[2]();
+  st.du = p[0]; st.au = p[1]; st.q = '';
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify({ preset: st.preset === 'perso' ? '14j' : st.preset, cats: st.cats, ville: st.ville, gratuit: st.gratuit, mode: st.mode })); } catch (e) {}
+}
+
+function place(e, a, b) {
+  if (e.d) {
+    const days = e.d.filter(x => x >= a && (!b || x <= b));
+    if (!days.length) return null;
+    const last = e.d[e.d.length - 1];
+    if (diff(e.d[0], last) >= 7 && (days.length >= 5 || (e.c === 'expos' && days.length >= 2))) return { k: 'cont', first: days[0], end: last };
+    return { k: 'dates', first: days[0], days, rest: e.d.filter(x => b && x > b) };
+  }
+  const s = e.s, en = e.e || e.s;
+  if (!s || en < a || (b && s > b)) return null;
+  return { k: diff(s, en) >= 7 ? 'cont' : 'plage', first: s > a ? s : a, end: en };
+}
+function hour(e, d) { return (e.hs && e.hs[d]) || e.h || ''; }
+
+function where(e) {
+  const v = e.v || '', c = e.ci || '';
+  return v && c && !norm(v).includes(norm(c)) ? v + ', ' + c : (v || c);
+}
+function item(e, p, byDay) {
+  let w = '', extra = '';
+  if (p.k === 'dates') {
+    const t = p.days.length === 1 ? hour(e, p.first) : e.h;
+    w = byDay ? (t || '') : jour(p.first) + (t ? ' · ' + t : '');
+    if (p.days.length > 1) {
+      const o = p.days.slice(1);
+      extra = 'aussi ' + o.slice(0, 4).map(jour).join(', ') + (o.length > 4 ? '…' : '');
+    }
+    if (p.rest.length) extra += (extra ? ' · ' : '') + '+' + p.rest.length + ' date' + (p.rest.length > 1 ? 's' : '') + " jusqu'au " + court(p.rest[p.rest.length - 1]);
+  } else if (p.k === 'plage') {
+    w = (e.s < st.du ? "jusqu'au " + jour(p.end) : 'du ' + jour(e.s) + ' au ' + jour(p.end)) + (e.h ? ' · ' + e.h : '');
+  } else {
+    w = "jusqu'au " + court(p.end);
+  }
+  const gratuit = /^gratuit/i.test(e.p || '');
+  const meta = [where(e), gratuit ? '' : e.p, extra].filter(Boolean).map(esc).join(' · ');
+  const cat = byDay ? '<span class="k">' + esc(LAB[e.c] || '') + '</span>' : '';
+  return '<li><span class="w">' + esc(w) + '</span><span class="t"><a href="' + esc(e.u) + '" target="_blank" rel="noopener">' + esc(e.t) + '</a>'
+    + '<span class="m">' + meta + (gratuit ? ' <span class="g">Gratuit</span>' : '') + (cat && meta ? ' · ' : '') + cat + '</span></span></li>';
+}
+
+function matches(e, terms, skipCat) {
+  if (!skipCat && st.cats.length && !st.cats.includes(e.c)) return false;
+  if (st.gratuit && !/^gratuit/i.test(e.p || '')) return false;
+  if (st.ville !== 'all') {
+    if (st.ville === 'aix' && e.ci !== 'Aix-en-Provence') return false;
+    if (st.ville === 'mrs' && e.ci !== 'Marseille') return false;
+    if (st.ville === 'autres' && (e.ci === 'Marseille' || e.ci === 'Aix-en-Provence')) return false;
+    if (st.ville.startsWith('c:') && e.ci !== st.ville.slice(2)) return false;
+  }
+  return terms.every(t => e._h.includes(t));
+}
+
+function render() {
+  const a = st.du || TODAY, b = st.au || '';
+  const terms = norm(st.q).split(/\s+/).filter(Boolean);
+  const counts = {}; const res = [];
+  for (const e of EV) {
+    const p = place(e, a, b);
+    if (!p || !matches(e, terms, true)) continue;
+    counts[e.c] = (counts[e.c] || 0) + 1;
+    if (!st.cats.length || st.cats.includes(e.c)) res.push({ e, p });
+  }
+  $('cats').innerHTML = CATS.map(([k, l]) => '<button type="button" class="chip" data-c="' + k + '" aria-pressed="' + st.cats.includes(k) + '"'
+    + (counts[k] || st.cats.includes(k) ? '' : ' disabled') + '>' + esc(l) + '<small>' + (counts[k] || 0) + '</small></button>').join('');
+  $('presets').innerHTML = PRESETS.map(([k, l]) => '<button type="button" class="chip" data-p="' + k + '" aria-pressed="' + (st.preset === k) + '">' + l + '</button>').join('');
+  $('du').value = st.du; $('au').value = st.au;
+  const nc = res.filter(r => r.p.k === 'cont').length;
+  const per = b ? (a === b ? 'le ' + jour(a) : 'du ' + jour(a) + ' au ' + jour(b)) : 'à partir du ' + jour(a);
+  $('n').textContent = res.length.toLocaleString('fr-FR') + ' événement' + (res.length > 1 ? 's' : '') + ' ' + per;
+  const key = r => [r.p.first, mins(r.p.k === 'dates' && r.p.days.length === 1 ? hour(r.e, r.p.first) : r.e.h), norm(r.e.t)];
+  const cmp = (x, y) => { const p = key(x), q = key(y); return p[0] < q[0] ? -1 : p[0] > q[0] ? 1 : p[1] - q[1] || (p[2] < q[2] ? -1 : p[2] > q[2] ? 1 : 0); };
+  const byEnd = (x, y) => x.p.end < y.p.end ? -1 : x.p.end > y.p.end ? 1 : (norm(x.e.t) < norm(y.e.t) ? -1 : 1);
+  let h = '';
+  if (!res.length) {
+    h = '<p class="empty">Aucun événement ne correspond. Élargissez les dates, retirez un type ou essayez un autre mot.</p>';
+  } else if (st.mode === 'jour') {
+    const days = new Map();
+    for (const r of res.filter(r => r.p.k !== 'cont').sort(cmp)) { if (!days.has(r.p.first)) days.set(r.p.first, []); days.get(r.p.first).push(r); }
+    for (const [d, l] of days) h += '<h2>' + esc(jourL(d)) + '<small>' + l.length + '</small></h2><ul>' + l.map(r => item(r.e, r.p, true)).join('') + '</ul>';
+    const c = res.filter(r => r.p.k === 'cont').sort(byEnd);
+    if (c.length) h += '<h2>En continu sur la période<small>' + c.length + '</small></h2><ul>' + c.map(r => item(r.e, r.p, true)).join('') + '</ul>';
+  } else {
+    for (const [k, l] of CATS) {
+      const all = res.filter(r => r.e.c === k);
+      if (!all.length) continue;
+      const n = all.filter(r => r.p.k !== 'cont').sort(cmp), c = all.filter(r => r.p.k === 'cont').sort(byEnd);
+      h += '<h2>' + esc(l) + '<small>' + all.length + '</small></h2>';
+      if (n.length) h += '<ul>' + n.map(r => item(r.e, r.p, false)).join('') + '</ul>';
+      if (c.length) h += '<h3>En ce moment</h3><ul>' + c.map(r => item(r.e, r.p, false)).join('') + '</ul>';
+    }
+  }
+  $('res').innerHTML = h;
+  $('m-cat').setAttribute('aria-pressed', st.mode === 'cat');
+  $('m-jour').setAttribute('aria-pressed', st.mode === 'jour');
+  $('ville').value = st.ville;
+  $('gratuit').checked = st.gratuit;
+  save();
+}
+
+function setup(info) {
+  const g = P(info.genere);
+  $('intro').textContent = info.nb.toLocaleString('fr-FR') + ' événements annoncés à Aix-en-Provence, à Marseille et dans un rayon de ' + info.rayon_km
+    + ' km. Programme mis à jour le ' + er(g.getDate()) + ' ' + ML[g.getMonth()] + ' ' + g.getFullYear() + '.';
+  const cities = {};
+  for (const e of EV) if (e.ci) cities[e.ci] = (cities[e.ci] || 0) + 1;
+  const others = Object.keys(cities).filter(c => c !== 'Marseille' && c !== 'Aix-en-Provence').sort((x, y) => x.localeCompare(y, 'fr'));
+  $('ville').innerHTML = '<option value="all">Toutes les communes</option><option value="aix">Aix-en-Provence</option><option value="mrs">Marseille</option>'
+    + '<option value="autres">Autres communes</option><optgroup label="Une commune">' + others.map(c => '<option value="c:' + esc(c) + '">' + esc(c) + ' (' + cities[c] + ')</option>').join('') + '</optgroup>';
+  if (st.ville.startsWith('c:') && !cities[st.ville.slice(2)]) st.ville = 'all';
+  render();
+}
+
+$('presets').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-p]'); if (!b) return;
+  st.preset = b.dataset.p; const r = PRESETS.find(p => p[0] === st.preset)[2](); st.du = r[0]; st.au = r[1]; render();
+});
+$('cats').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-c]'); if (!b) return;
+  const c = b.dataset.c; st.cats = st.cats.includes(c) ? st.cats.filter(x => x !== c) : st.cats.concat(c); render();
+});
+const onDate = () => {
+  let du = $('du').value || TODAY, au = $('au').value || '';
+  if (au && au < du) au = du;
+  st.du = du; st.au = au; st.preset = 'perso'; render();
+};
+$('du').addEventListener('change', onDate);
+$('au').addEventListener('change', onDate);
+let tq = 0;
+$('q').addEventListener('input', () => { clearTimeout(tq); tq = setTimeout(() => { st.q = $('q').value; render(); }, 150); });
+$('ville').addEventListener('change', () => { st.ville = $('ville').value; render(); });
+$('gratuit').addEventListener('change', () => { st.gratuit = $('gratuit').checked; render(); });
+$('m-cat').addEventListener('click', () => { st.mode = 'cat'; render(); });
+$('m-jour').addEventListener('click', () => { st.mode = 'jour'; render(); });
+$('up').addEventListener('click', () => window.scrollTo(0, 0));
+$('reset').addEventListener('click', () => {
+  const r = PRESETS[3][2]();
+  Object.assign(st, { preset: '14j', du: r[0], au: r[1], cats: [], ville: 'all', gratuit: false, q: '' });
+  $('q').value = ''; render();
+});
+
+async function getText(url, show) {
+  const r = await fetch(url, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(url + ' : ' + r.status);
+  if (!show || !r.body) return r.text();
+  const rd = r.body.getReader(); const parts = []; let n = 0;
+  for (;;) {
+    const { done, value } = await rd.read();
+    if (done) break;
+    parts.push(value); n += value.length;
+    $('load').textContent = 'Chargement du programme… ' + Math.round(n / 1024) + ' Ko reçus';
+  }
+  return new Blob(parts).text();
+}
+function csv(s) {
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (q) { if (c === '"') { if (s[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
+    else if (c !== '\r') f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
+function events(text, liens) {
+  const [head, ...rows] = csv(text);
+  const ix = Object.fromEntries(head.map((h, i) => [h, i]));
+  return rows.filter(r => r.length >= head.length).map(r => {
+    const g = k => r[ix[k]] || '';
+    const e = { t: g('titre'), c: g('type'), ci: g('commune'), v: g('lieu'), p: g('prix'), h: g('heure'), x: g('description') };
+    e.u = g('lien').replace(/^\{(\w+)\}/, (m, k) => liens[k] || m);
+    const d = g('dates');
+    if (d.includes('..')) { [e.s, e.e] = d.split('..'); }
+    else if (d) e.d = d.split(' ');
+    const hs = g('horaires');
+    if (hs) e.hs = Object.fromEntries(hs.split(' ').map(x => x.split('=')));
+    return e;
+  });
+}
+
+load();
+Promise.all([getText('infos.json'), getText('evenements.csv', true)]).then(([i, text]) => {
+  const info = JSON.parse(i);
+  CATS = info.categories; LAB = Object.fromEntries(CATS);
+  const ev = events(text, info.liens || {});
+  for (const e of ev) e._h = norm([e.t, e.v, e.ci, e.x, LAB[e.c]].join(' '));
+  EV = ev;
+  setup(info);
+}).catch(err => {
+  $('res').innerHTML = '<p class="empty">Le programme n\'a pas pu être chargé (' + esc(err.message) + '). Rechargez la page.</p>';
+  $('n').textContent = '';
+});
+}
+</script>
+</body>
+</html>

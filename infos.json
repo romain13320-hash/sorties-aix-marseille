@@ -1,0 +1,57 @@
+{
+ "genere": "2026-12-18",
+ "nb": 1459,
+ "rayon_km": 25,
+ "liens": {
+  "sam": "https://sortiramarseille.fr/agenda/",
+  "myp": "https://www.myprovence.fr/agenda/",
+  "aix": "https://www.aixenprovencetourism.com/fr/fiche/",
+  "oa": "https://openagenda.com/"
+ },
+ "categories": [
+  [
+   "concerts",
+   "Concerts & musique"
+  ],
+  [
+   "theatre",
+   "Théâtre & humour"
+  ],
+  [
+   "spectacles",
+   "Danse, cirque & spectacles"
+  ],
+  [
+   "jeune",
+   "Jeune public & famille"
+  ],
+  [
+   "expos",
+   "Expositions"
+  ],
+  [
+   "cinema",
+   "Cinéma & projections"
+  ],
+  [
+   "conferences",
+   "Conférences, rencontres & lectures"
+  ],
+  [
+   "festivals",
+   "Festivals"
+  ],
+  [
+   "visites",
+   "Visites & patrimoine"
+  ],
+  [
+   "fetes",
+   "Fêtes, marchés & traditions"
+  ],
+  [
+   "autres",
+   "Autres sorties"
+  ]
+ ]
+}
