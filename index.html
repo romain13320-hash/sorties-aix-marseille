@@ -9,7 +9,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script>try{const c=localStorage.getItem('sorties-aix-marseille-couleur');if(c)document.documentElement.dataset.pal=c}catch(e){}</script>
+<script>
+function sortiesPerso(h){
+ const hx=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),hex=a=>'#'+a.map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''),
+ lum=a=>{const c=a.map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]},
+ ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)},mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),
+ fit=(c,bg,to)=>{let t=0,x=c;while(ratio(x,bg)<4.6&&t<1){t=Math.min(1,t+.04);x=mix(c,to,t)}return x};
+ const c=hx(h),band=fit(c,[255,255,255],[0,0,0]),r=document.documentElement;
+ r.style.setProperty('--terra','light-dark('+hex(band)+','+hex(mix(band,[0,0,0],.25))+')');
+ r.style.setProperty('--head','light-dark('+hex(band)+','+hex(fit(c,[21,17,15],[255,255,255]))+')');
+ r.dataset.pal='perso'}
+try{const c=localStorage.getItem('sorties-aix-marseille-couleur');if(c&&/^#[0-9a-f]{6}$/i.test(c))sortiesPerso(c);else if(c)document.documentElement.dataset.pal=c}catch(e){}
+</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110f);--ink:light-dark(#1f1a17,#f2ebe5);--muted:light-dark(#6b625c,#b5a99f);
 --line:light-dark(#efe5dc,#2f2723);--link:light-dark(#0b5d8c,#8dcbf3);--terra:light-dark(#8a3412,#6e290d);--head:light-dark(#8a3412,#f2a77f);
@@ -34,7 +45,10 @@ label.l{display:block;font-size:14px;color:rgba(255,255,255,.85);margin:14px 0 6
 #pal{display:flex;flex-wrap:wrap}
 #pal button{width:44px;height:44px;border:0;padding:0;background:none;display:grid;place-items:center;cursor:pointer}
 #pal i{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.9);box-shadow:0 1px 3px rgba(0,0,0,.35)}
-#pal button[aria-pressed=true] i{outline:3px solid var(--sun);outline-offset:2px}
+#pal button[aria-pressed=true] i,#pal .libre.on i,#pal .libre:focus-within i{outline:3px solid var(--sun);outline-offset:2px}
+#pal .libre{position:relative;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+#pal .libre input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+#pal .libre i{background:conic-gradient(#e53935,#fdd835,#43a047,#00acc1,#1e88e5,#8e24aa,#e53935)}
 #q{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:10px;border:0;background:#fff;color:#1f1a17}
 #q:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -73,6 +87,7 @@ footer{background:var(--soft);color:var(--muted);font-size:14px;padding-block:24
 @media(max-width:640px){li{grid-template-columns:minmax(0,1fr)}li .w{font-size:14px;color:var(--head)}
 #presets,#cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
 .chip{flex:none}.dates{flex-wrap:nowrap}.dates input{flex:1 1 0;width:0}}
+@media(max-width:400px){.pal>span{display:none}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
@@ -149,15 +164,29 @@ const PRESETS = [
 const PALS = [['terre', 'Terre cuite', '#8a3412'], ['mer', 'Bleu Méditerranée', '#0b4f75'], ['lavande', 'Lavande', '#5b3f8c'],
   ['olivier', 'Olivier', '#4f5d23'], ['bougainvillier', 'Bougainvillier', '#a3195b'], ['calanque', 'Nuit des calanques', '#1f2a44']];
 const PKEY = 'sorties-aix-marseille-couleur';
+const HEX = /^#[0-9a-f]{6}$/i;
+$('pal').innerHTML = PALS.map(([id, l, c]) => '<button type="button" data-k="' + id + '" aria-pressed="false" aria-label="' + l
+  + '" title="' + l + '"><i style="background:' + c + '"></i></button>').join('')
+  + '<label class="libre" title="Couleur au choix"><input type="color" id="perso" value="#8a3412" aria-label="Couleur au choix"><i></i></label>';
 function couleur(k, garder) {
-  if (!PALS.some(p => p[0] === k)) k = 'terre';
-  document.documentElement.dataset.pal = k;
-  $('pal').innerHTML = PALS.map(([id, l, c]) => '<button type="button" data-k="' + id + '" aria-pressed="' + (id === k) + '" aria-label="' + l
-    + '" title="' + l + '"><i style="background:' + c + '"></i></button>').join('');
+  const r = document.documentElement, perso = HEX.test(k || '');
+  if (perso) sortiesPerso(k);
+  else {
+    if (!PALS.some(p => p[0] === k)) k = 'terre';
+    r.style.removeProperty('--terra'); r.style.removeProperty('--head'); r.dataset.pal = k;
+  }
+  for (const b of $('pal').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.k === k);
+  const libre = $('pal').querySelector('.libre');
+  libre.classList.toggle('on', perso);
+  libre.querySelector('i').style.background = perso ? k : '';
+  if (perso && $('perso').value !== k.toLowerCase()) $('perso').value = k;
   if (garder) try { localStorage.setItem(PKEY, k); } catch (e) {}
 }
 $('pal').addEventListener('click', ev => { const b = ev.target.closest('[data-k]'); if (b) couleur(b.dataset.k, true); });
-couleur(document.documentElement.dataset.pal, false);
+$('perso').addEventListener('input', () => couleur($('perso').value, true));
+let saved = '';
+try { saved = localStorage.getItem(PKEY) || ''; } catch (e) {}
+couleur(saved, false);
 const KEY = 'sorties-aix-marseille-filtres-v1';
 let EV = [], CATS = [], LAB = {};
 let st = { preset: '14j', du: '', au: '', cats: [], ville: 'all', gratuit: false, mode: 'cat', q: '' };
